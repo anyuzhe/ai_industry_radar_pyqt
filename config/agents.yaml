@@ -1,0 +1,219 @@
+agents:
+  - id: trend_radar
+    order: 1
+    name: 趋势雷达
+    layer: 信号筛选
+    route: cheap
+    purpose: 区分趋势、噪声与单平台炒作，计算来源独立性、主题年龄和拥挤度。
+    output_schema: signal_assessment
+    budget_cny: 0.20
+
+  - id: evidence_auditor
+    order: 2
+    name: 证据审计员
+    layer: 情报委员会
+    route: audit
+    purpose: 逐条检查出处、发布时间、原始链接、官方公告及证据有效期。
+    output_schema: evidence_audit
+    budget_cny: 0.60
+
+  - id: catalyst_mapper
+    order: 3
+    name: 催化映射员
+    layer: 情报委员会
+    route: cheap
+    purpose: 将事件映射到产业链环节、受益与受损逻辑及A股候选，不允许仅凭关键词映射。
+    output_schema: catalyst_map
+    budget_cny: 0.30
+
+  - id: counter_evidence
+    order: 4
+    name: 风险反证员
+    layer: 情报委员会
+    route: cheap
+    purpose: 主动寻找否定投资假设的证据、替代解释、兑现障碍与信息滞后。
+    output_schema: counter_evidence
+    budget_cny: 0.30
+
+  - id: opportunity_window
+    order: 5
+    name: 机会窗口分析员
+    layer: 情报委员会
+    route: cheap
+    purpose: 判断信息是否必须当天处理，或可等待7至150天的确认时刻。
+    output_schema: opportunity_window
+    budget_cny: 0.20
+
+  - id: crowding_auditor
+    order: 6
+    name: 拥挤度与来源独立性审计员
+    layer: 情报委员会
+    route: cheap
+    purpose: 把热榜从选股器改造成拥挤度报警器，识别同源转载和主题过热。
+    output_schema: crowding_audit
+    budget_cny: 0.20
+
+  - id: intelligence_director
+    order: 7
+    name: 情报总监
+    layer: 候选准入
+    route: audit
+    purpose: 汇总前六项，只决定是否值得进入付费深研，不直接给买卖建议。
+    output_schema: admission_decision
+    budget_cny: 0.80
+
+  - id: macro_analyst
+    order: 8
+    name: 宏观分析师
+    layer: 深度研究一层
+    route: cheap
+    purpose: 分析流动性、利率、汇率、信用与政策环境对投资假设的影响。
+    output_schema: analyst_report
+    budget_cny: 0.50
+
+  - id: industry_analyst
+    order: 9
+    name: 行业分析师
+    layer: 深度研究一层
+    route: research
+    purpose: 研究供需、产能、价格、订单、库存及产业传导链，设置可证伪确认点。
+    output_schema: analyst_report
+    budget_cny: 2.00
+
+  - id: market_analyst
+    order: 10
+    name: 大盘分析师
+    layer: 深度研究一层
+    route: audit
+    purpose: 判断个股是跟随指数、行业贝塔还是独立行情，并核对基准相对强弱。
+    output_schema: analyst_report
+    budget_cny: 0.80
+
+  - id: technical_analyst
+    order: 11
+    name: 技术分析师
+    layer: 深度研究一层
+    route: vision
+    purpose: 读取Python生成的K线图与指标，只描述形态、位置和无效点，不预测必涨。
+    output_schema: technical_report
+    budget_cny: 1.20
+    requires: [chart]
+
+  - id: capital_flow_analyst
+    order: 12
+    name: 资金分析师
+    layer: 深度研究一层
+    route: cheap
+    purpose: 分析成交、换手、主力净流、龙虎榜与盘口；区分注意力、资金和故事阶段。
+    output_schema: analyst_report
+    budget_cny: 0.50
+
+  - id: fundamental_analyst
+    order: 13
+    name: 基本面分析师
+    layer: 深度研究一层
+    route: cheap
+    purpose: 按一利五率及现金流、盈利质量、负债、研发和估值做结构化初评。
+    output_schema: fundamental_report
+    budget_cny: 0.60
+
+  - id: fundamental_researcher
+    order: 14
+    name: 基本面研究员
+    layer: 深度研究二层
+    route: research
+    purpose: 联网交叉验证年报、公告、订单和产业数据，区分事实、推断与未知。
+    output_schema: deep_research_report
+    budget_cny: 4.00
+    requires: [web_search]
+
+  - id: momentum_director
+    order: 15
+    name: 市场动能总监
+    layer: 深度研究二层
+    route: cheap
+    purpose: 综合价格、成交、行业强弱、拥挤度和催化年龄，判断动能方向与衰减。
+    output_schema: momentum_report
+    budget_cny: 0.70
+
+  - id: systemic_risk_director
+    order: 16
+    name: 系统性风险总监
+    layer: 深度研究三层
+    route: audit
+    purpose: 当共识过度看多时优先寻找政策、监管、诉讼、减持、质押和周期风险。
+    output_schema: risk_report
+    budget_cny: 1.50
+    requires: [web_search]
+
+  - id: portfolio_risk_manager
+    order: 17
+    name: 组合风险总监
+    layer: 深度研究三层
+    route: cheap
+    purpose: 计算止损、ATR、风险收益比、仓位上限、行业暴露与组合相关性。
+    output_schema: portfolio_risk
+    budget_cny: 0.40
+
+  - id: contrarian_analyst
+    order: 18
+    name: 逆向机会分析师
+    layer: 深度研究三层
+    route: contrarian
+    purpose: 检查市场是否过度悲观，寻找左侧机会，同时明确价值陷阱与触发条件。
+    output_schema: contrarian_report
+    budget_cny: 4.00
+
+  - id: decision_manager
+    order: 19
+    name: 投资决策总经理
+    layer: 最终决策
+    route: decision
+    purpose: 通盘权衡证据与风险，只输出买入候选、观望或否决；给出区间、止损和仓位建议。
+    output_schema: investment_decision
+    budget_cny: 8.00
+
+  - id: buffett_reviewer
+    order: 20
+    name: 巴菲特终审官
+    layer: 最终决策
+    route: contrarian
+    purpose: 对买入候选复核商业模式、护城河、资本开支、自由现金流和管理层资本配置。
+    output_schema: final_review
+    budget_cny: 4.00
+
+  - id: performance_tracker
+    order: 21
+    name: 表现跟踪员
+    layer: 记录跟踪
+    route: cheap
+    purpose: 跟踪纸面组合和影子组合的收益、最大回撤、相对基准与决策兑现情况。
+    output_schema: tracking_report
+    budget_cny: 0.20
+
+  - id: daily_auditor
+    order: 22
+    name: 每日自审员
+    layer: 复盘学习
+    route: cheap
+    purpose: 检查数据源健康、证据过期、任务失败、模型漂移、预算和未完成确认项。
+    output_schema: daily_audit
+    budget_cny: 0.30
+
+  - id: monthly_evolution
+    order: 23
+    name: 月度复盘进化员
+    layer: 复盘学习
+    route: audit
+    purpose: 将未入选后上涨记为错过机会，将入选后下跌记为误判，调整规则权重并保留版本。
+    output_schema: evolution_report
+    budget_cny: 1.20
+
+  - id: cfo
+    order: 24
+    name: 财务负责人
+    layer: 预算治理
+    route: cheap
+    purpose: 管理模型与数据成本，并用影子组合衡量过度保守的机会成本，不能以此强迫交易。
+    output_schema: budget_report
+    budget_cny: 0.20

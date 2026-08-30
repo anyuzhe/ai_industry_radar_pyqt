@@ -1,0 +1,631 @@
+{
+  "id": 1,
+  "pipeline_run_id": "RUN-20260829-211530-421fac",
+  "candidate_id": 4,
+  "symbol": "D001",
+  "title": "演示·洁净系统A · 产业研究",
+  "thesis": "演示信号：晶圆厂扩产传导至超高洁净零部件。仅用于验证工作流，不代表真实证券信息。",
+  "evidence_summary": "共 3 条证据，3 个独立来源组，其中官方证据 2 条；拥挤度 24.2。",
+  "bull_case": [
+    "产业链评分 90.0，存在可追踪的传导路径",
+    "120日价格分位 24.0%",
+    "财务拐点评分 76.0"
+  ],
+  "bear_case": [
+    "需求可能只是预期而非订单",
+    "高热度可能已经计价",
+    "政策与监管变化",
+    "产业资本开支下修",
+    "大盘流动性收缩"
+  ],
+  "falsifiers": [
+    "确认日未见合同负债或订单改善",
+    "毛利率继续恶化"
+  ],
+  "confirmation_date": "2026-10-13",
+  "decision": "买入候选",
+  "confidence": 82.9,
+  "entry_low": 10.82,
+  "entry_high": 11.151,
+  "stop_price": 10.201,
+  "target_price": 13.249,
+  "position_pct": 9.94,
+  "risk_reward_ratio": 2.63,
+  "final_review": "终审关注生意质量、护城河与自由现金流；演示数据无法完成真实终审。",
+  "created_at": "2026-08-29T21:15:31.066991",
+  "content": {
+    "demo_mode": true,
+    "candidate": {
+      "id": 4,
+      "signal_id": 1,
+      "symbol": "D001",
+      "company": "演示·洁净系统A",
+      "industry": "半导体设备/洁净流体",
+      "thesis": "演示信号：晶圆厂扩产传导至超高洁净零部件。仅用于验证工作流，不代表真实证券信息。",
+      "confirmation_date": "2026-10-13",
+      "confirmation_type": "验证招标、交付与合同负债",
+      "price_percentile_120d": 24.0,
+      "theme_heat": 38.0,
+      "financial_inflection_score": 76.0,
+      "industry_chain_score": 90.0,
+      "evidence_quality_score": 86.67,
+      "crowding_score": 24.25,
+      "gates": [
+        {
+          "name": "未来确认时刻",
+          "passed": true,
+          "value": "45 天后",
+          "reason": "要求位于 7–150 天窗口内"
+        },
+        {
+          "name": "主题未过热",
+          "passed": true,
+          "value": "热度 38.0",
+          "reason": "要求热度不高于 58.0"
+        },
+        {
+          "name": "120日低位区",
+          "passed": true,
+          "value": "区间分位 24.0%",
+          "reason": "要求不高于 35.0%"
+        }
+      ],
+      "total_score": 83.4,
+      "status": "产业埋伏池·优先",
+      "created_at": "2026-08-29T21:15:30.424229"
+    },
+    "signal": {
+      "id": 1,
+      "title": "晶圆厂扩产传导至超高洁净零部件",
+      "theme": "半导体扩产",
+      "summary": "演示信号：晶圆厂扩产传导至超高洁净零部件。仅用于验证工作流，不代表真实证券信息。",
+      "symbol": "D001",
+      "company": "演示·洁净系统A",
+      "captured_at": "2026-08-29T21:15:30",
+      "status": "已筛选",
+      "source_count": 3,
+      "platform_count": 3,
+      "theme_age_days": 3,
+      "heat_score": 38.0,
+      "crowding_score": 24.25,
+      "independence_score": 82.33,
+      "evidence": [
+        {
+          "id": 1,
+          "signal_id": 1,
+          "source_name": "演示交易所公告",
+          "source_kind": "announcement",
+          "title": "关于新增产线交付节奏的演示公告",
+          "url": "",
+          "published_at": "2026-08-29T13:15:30",
+          "captured_at": "2026-08-29T21:15:30.413954",
+          "official": true,
+          "independent_group": "official-company",
+          "excerpt": "纯演示数据：订单交付和合同负债需在确认日复核。",
+          "quality_score": 0.92,
+          "raw": {}
+        },
+        {
+          "id": 2,
+          "signal_id": 1,
+          "source_name": "演示产业媒体",
+          "source_kind": "news",
+          "title": "设备厂交付扩张带动洁净流体系统需求",
+          "url": "",
+          "published_at": "2026-08-29T09:15:30",
+          "captured_at": "2026-08-29T21:15:30.413967",
+          "official": false,
+          "independent_group": "industry-media-1",
+          "excerpt": "纯演示数据：产业链出现交付增长线索。",
+          "quality_score": 0.8,
+          "raw": {}
+        },
+        {
+          "id": 3,
+          "signal_id": 1,
+          "source_name": "演示招标平台",
+          "source_kind": "official",
+          "title": "新建产线气体系统招标计划",
+          "url": "",
+          "published_at": "2026-08-28T21:15:30",
+          "captured_at": "2026-08-29T21:15:30.413972",
+          "official": true,
+          "independent_group": "tender-platform",
+          "excerpt": "纯演示数据：招标日期可作为未来确认时刻。",
+          "quality_score": 0.88,
+          "raw": {}
+        }
+      ],
+      "tags": [
+        "DEMO",
+        "非投资建议"
+      ]
+    },
+    "agent_outputs": {
+      "trend_radar": {
+        "agent_id": "trend_radar",
+        "subject": "晶圆厂扩产传导至超高洁净零部件",
+        "facts": [
+          "该输出来自内置演示引擎",
+          "事实、推断与未知应分开记录"
+        ],
+        "unknowns": [
+          "真实公告与行情需启用数据源后复核"
+        ],
+        "confidence": 82.9,
+        "summary": "信号具备一定跨来源一致性；热度只用于拥挤度判断，不直接作为买入理由。",
+        "trend": "待产业链确认",
+        "independence_score": 82.33,
+        "crowding_score": 24.25,
+        "theme_age_days": 3,
+        "action": "进入情报委员会"
+      },
+      "evidence_auditor": {
+        "agent_id": "evidence_auditor",
+        "subject": "晶圆厂扩产传导至超高洁净零部件",
+        "facts": [
+          "该输出来自内置演示引擎",
+          "事实、推断与未知应分开记录"
+        ],
+        "unknowns": [
+          "真实公告与行情需启用数据源后复核"
+        ],
+        "confidence": 82.9,
+        "summary": "已检查证据条目，官方来源 2 条。",
+        "official_evidence_count": 2,
+        "independent_source_count": 3,
+        "stale_evidence": [],
+        "audit_pass": true
+      },
+      "catalyst_mapper": {
+        "agent_id": "catalyst_mapper",
+        "subject": "晶圆厂扩产传导至超高洁净零部件",
+        "facts": [
+          "该输出来自内置演示引擎",
+          "事实、推断与未知应分开记录"
+        ],
+        "unknowns": [
+          "真实公告与行情需启用数据源后复核"
+        ],
+        "confidence": 82.9,
+        "summary": "催化应沿产业链逐层映射，并为每一层设置确认时刻。",
+        "benefit_path": [
+          "需求/扩产",
+          "设备订单",
+          "上游零部件与耗材",
+          "财报确认"
+        ],
+        "candidate_symbols": [
+          "D001"
+        ],
+        "mapping_risk": "仅凭关键词可能把弱相关公司误映射为受益标的"
+      },
+      "counter_evidence": {
+        "agent_id": "counter_evidence",
+        "subject": "晶圆厂扩产传导至超高洁净零部件",
+        "facts": [
+          "该输出来自内置演示引擎",
+          "事实、推断与未知应分开记录"
+        ],
+        "unknowns": [
+          "真实公告与行情需启用数据源后复核"
+        ],
+        "confidence": 82.9,
+        "summary": "反证重点是订单不落地、产能爬坡延迟、价格下跌与报表滞后。",
+        "counter_evidence": [
+          "需求可能只是预期而非订单",
+          "高热度可能已经计价"
+        ],
+        "falsifiers": [
+          "确认日未见合同负债或订单改善",
+          "毛利率继续恶化"
+        ]
+      },
+      "opportunity_window": {
+        "agent_id": "opportunity_window",
+        "subject": "晶圆厂扩产传导至超高洁净零部件",
+        "facts": [
+          "该输出来自内置演示引擎",
+          "事实、推断与未知应分开记录"
+        ],
+        "unknowns": [
+          "真实公告与行情需启用数据源后复核"
+        ],
+        "confidence": 82.9,
+        "summary": "当前更适合等待确认，而非追逐当日热点。",
+        "urgency": "中",
+        "confirmation_date": "2026-10-13",
+        "days_window": "7-150"
+      },
+      "crowding_auditor": {
+        "agent_id": "crowding_auditor",
+        "subject": "晶圆厂扩产传导至超高洁净零部件",
+        "facts": [
+          "该输出来自内置演示引擎",
+          "事实、推断与未知应分开记录"
+        ],
+        "unknowns": [
+          "真实公告与行情需启用数据源后复核"
+        ],
+        "confidence": 82.9,
+        "summary": "主题热度与来源独立性分开计分；同源转载不算多个独立证据。",
+        "crowding_score": 24.25,
+        "platform_concentration": 0.24,
+        "warning": false,
+        "use": "拥挤度报警，不作选股器"
+      },
+      "intelligence_director": {
+        "agent_id": "intelligence_director",
+        "subject": "晶圆厂扩产传导至超高洁净零部件",
+        "facts": [
+          "该输出来自内置演示引擎",
+          "事实、推断与未知应分开记录"
+        ],
+        "unknowns": [
+          "真实公告与行情需启用数据源后复核"
+        ],
+        "confidence": 82.9,
+        "summary": "只裁定是否值得深研，不生成交易指令。",
+        "admitted": true,
+        "pool": "深研候选",
+        "missing_items": []
+      },
+      "macro_analyst": {
+        "agent_id": "macro_analyst",
+        "subject": "晶圆厂扩产传导至超高洁净零部件",
+        "facts": [
+          "该输出来自内置演示引擎",
+          "事实、推断与未知应分开记录"
+        ],
+        "unknowns": [
+          "真实公告与行情需启用数据源后复核"
+        ],
+        "confidence": 82.9,
+        "summary": "环境未形成单一方向结论，需使用相对基准和风险预算约束。",
+        "stance": "中性",
+        "positive": [
+          "相对强弱可继续跟踪"
+        ],
+        "negative": [
+          "缺少实时流动性或资金字段"
+        ]
+      },
+      "industry_analyst": {
+        "agent_id": "industry_analyst",
+        "subject": "晶圆厂扩产传导至超高洁净零部件",
+        "facts": [
+          "该输出来自内置演示引擎",
+          "事实、推断与未知应分开记录"
+        ],
+        "unknowns": [
+          "真实公告与行情需启用数据源后复核"
+        ],
+        "confidence": 82.9,
+        "summary": "产业逻辑必须从扩产/排产传导到订单，再由报表数据确认。",
+        "chain": [
+          "上游信号",
+          "订单/交付",
+          "合同负债",
+          "利润和现金流"
+        ],
+        "confirmation_points": [
+          "招标开标",
+          "产能爬坡",
+          "定期报告"
+        ],
+        "chain_score": 90.0
+      },
+      "market_analyst": {
+        "agent_id": "market_analyst",
+        "subject": "晶圆厂扩产传导至超高洁净零部件",
+        "facts": [
+          "该输出来自内置演示引擎",
+          "事实、推断与未知应分开记录"
+        ],
+        "unknowns": [
+          "真实公告与行情需启用数据源后复核"
+        ],
+        "confidence": 82.9,
+        "summary": "环境未形成单一方向结论，需使用相对基准和风险预算约束。",
+        "stance": "中性",
+        "positive": [
+          "相对强弱可继续跟踪"
+        ],
+        "negative": [
+          "缺少实时流动性或资金字段"
+        ]
+      },
+      "technical_analyst": {
+        "agent_id": "technical_analyst",
+        "subject": "晶圆厂扩产传导至超高洁净零部件",
+        "facts": [
+          "该输出来自内置演示引擎",
+          "事实、推断与未知应分开记录"
+        ],
+        "unknowns": [
+          "真实公告与行情需启用数据源后复核"
+        ],
+        "confidence": 82.9,
+        "summary": "价格处于120日区间的相对位置，技术图仅用于选时和无效点。",
+        "price_percentile_120d": 24.0,
+        "pattern": "低位整理",
+        "invalid_level": "跌破近期结构低点"
+      },
+      "capital_flow_analyst": {
+        "agent_id": "capital_flow_analyst",
+        "subject": "晶圆厂扩产传导至超高洁净零部件",
+        "facts": [
+          "该输出来自内置演示引擎",
+          "事实、推断与未知应分开记录"
+        ],
+        "unknowns": [
+          "真实公告与行情需启用数据源后复核"
+        ],
+        "confidence": 82.9,
+        "summary": "环境未形成单一方向结论，需使用相对基准和风险预算约束。",
+        "stance": "中性",
+        "positive": [
+          "相对强弱可继续跟踪"
+        ],
+        "negative": [
+          "缺少实时流动性或资金字段"
+        ]
+      },
+      "fundamental_analyst": {
+        "agent_id": "fundamental_analyst",
+        "subject": "晶圆厂扩产传导至超高洁净零部件",
+        "facts": [
+          "该输出来自内置演示引擎",
+          "事实、推断与未知应分开记录"
+        ],
+        "unknowns": [
+          "真实公告与行情需启用数据源后复核"
+        ],
+        "confidence": 82.9,
+        "summary": "盈利拐点、现金回收和研发投入需要同时验证，不能只看净利润增速。",
+        "one_profit_five_rates": {
+          "profit_total": "待接入财报",
+          "roe": "待接入财报",
+          "debt_ratio": "待接入财报",
+          "rd_intensity": "待接入财报",
+          "labor_productivity": "非上市公司公开字段常缺失",
+          "cash_collection_rate": "待接入财报"
+        },
+        "inflection_score": 76.0
+      },
+      "fundamental_researcher": {
+        "agent_id": "fundamental_researcher",
+        "subject": "晶圆厂扩产传导至超高洁净零部件",
+        "facts": [
+          "该输出来自内置演示引擎",
+          "事实、推断与未知应分开记录"
+        ],
+        "unknowns": [
+          "真实公告与行情需启用数据源后复核"
+        ],
+        "confidence": 82.9,
+        "summary": "深研要求官方文件、产业数据和公司披露交叉验证。",
+        "verified": [
+          "演示数据结构完整"
+        ],
+        "unverified": [
+          "真实订单、合同负债与经营现金流"
+        ],
+        "research_grade": "B-（演示）"
+      },
+      "momentum_director": {
+        "agent_id": "momentum_director",
+        "subject": "晶圆厂扩产传导至超高洁净零部件",
+        "facts": [
+          "该输出来自内置演示引擎",
+          "事实、推断与未知应分开记录"
+        ],
+        "unknowns": [
+          "真实公告与行情需启用数据源后复核"
+        ],
+        "confidence": 82.9,
+        "summary": "低位与未过热更有利；若热点发酵并拥挤，应从入场信号转为退出提醒。",
+        "direction": "观察",
+        "decay_risk": "中",
+        "heat_score": 38.0
+      },
+      "systemic_risk_director": {
+        "agent_id": "systemic_risk_director",
+        "subject": "晶圆厂扩产传导至超高洁净零部件",
+        "facts": [
+          "该输出来自内置演示引擎",
+          "事实、推断与未知应分开记录"
+        ],
+        "unknowns": [
+          "真实公告与行情需启用数据源后复核"
+        ],
+        "confidence": 82.9,
+        "summary": "已列出可能推翻共识的系统性风险。",
+        "risks": [
+          "政策与监管变化",
+          "产业资本开支下修",
+          "大盘流动性收缩"
+        ],
+        "red_flags": [
+          "证据过期时禁止形成买入候选"
+        ]
+      },
+      "portfolio_risk_manager": {
+        "agent_id": "portfolio_risk_manager",
+        "subject": "晶圆厂扩产传导至超高洁净零部件",
+        "facts": [
+          "该输出来自内置演示引擎",
+          "事实、推断与未知应分开记录"
+        ],
+        "unknowns": [
+          "真实公告与行情需启用数据源后复核"
+        ],
+        "confidence": 82.9,
+        "summary": "按风险预算计算仓位，风险收益比不足2时不得升级。",
+        "risk_reward_ratio": 2.2,
+        "position_pct": 12.0,
+        "stop_method": "近期结构低点与2倍ATR取更保守者",
+        "pass": true
+      },
+      "contrarian_analyst": {
+        "agent_id": "contrarian_analyst",
+        "subject": "晶圆厂扩产传导至超高洁净零部件",
+        "facts": [
+          "该输出来自内置演示引擎",
+          "事实、推断与未知应分开记录"
+        ],
+        "unknowns": [
+          "真实公告与行情需启用数据源后复核"
+        ],
+        "confidence": 82.9,
+        "summary": "检查是否因市场悲观而低估，但低位本身不是买入理由。",
+        "contrarian_case": [
+          "产业确认在未来且市场关注度低"
+        ],
+        "value_trap_risk": [
+          "价格低可能对应基本面继续恶化"
+        ]
+      },
+      "decision_manager": {
+        "agent_id": "decision_manager",
+        "subject": "晶圆厂扩产传导至超高洁净零部件",
+        "facts": [
+          "该输出来自内置演示引擎",
+          "事实、推断与未知应分开记录"
+        ],
+        "unknowns": [
+          "真实公告与行情需启用数据源后复核"
+        ],
+        "confidence": 82.9,
+        "summary": "结构化审查结果为“买入候选”；真实数据不足时不得直接执行。",
+        "decision": "买入候选",
+        "entry_range": [
+          9.8,
+          10.2
+        ],
+        "stop_price": 9.2,
+        "target_price": 12.4,
+        "position_pct": 8.0,
+        "conditions": [
+          "人工确认",
+          "证据未过期",
+          "风险收益比不少于2"
+        ]
+      },
+      "buffett_reviewer": {
+        "agent_id": "buffett_reviewer",
+        "subject": "晶圆厂扩产传导至超高洁净零部件",
+        "facts": [
+          "该输出来自内置演示引擎",
+          "事实、推断与未知应分开记录"
+        ],
+        "unknowns": [
+          "真实公告与行情需启用数据源后复核"
+        ],
+        "confidence": 82.9,
+        "summary": "终审关注生意质量、护城河与自由现金流；演示数据无法完成真实终审。",
+        "moat": "待验证",
+        "free_cash_flow": "待验证",
+        "capital_allocation": "待验证",
+        "verdict": "附条件通过"
+      },
+      "performance_tracker": {
+        "agent_id": "performance_tracker",
+        "subject": "晶圆厂扩产传导至超高洁净零部件",
+        "facts": [
+          "该输出来自内置演示引擎",
+          "事实、推断与未知应分开记录"
+        ],
+        "unknowns": [
+          "真实公告与行情需启用数据源后复核"
+        ],
+        "confidence": 82.9,
+        "summary": "将候选同时纳入纸面组合或影子组合，跟踪相对沪深300表现。",
+        "tracking_windows": [
+          1,
+          2,
+          5,
+          10,
+          20,
+          60
+        ],
+        "metrics": [
+          "收益率",
+          "最大回撤",
+          "超额收益",
+          "命中率"
+        ]
+      },
+      "daily_auditor": {
+        "agent_id": "daily_auditor",
+        "subject": "晶圆厂扩产传导至超高洁净零部件",
+        "facts": [
+          "该输出来自内置演示引擎",
+          "事实、推断与未知应分开记录"
+        ],
+        "unknowns": [
+          "真实公告与行情需启用数据源后复核"
+        ],
+        "confidence": 82.9,
+        "summary": "已检查数据健康、证据时效和预算；演示模式不访问外网。",
+        "data_health": "演示源正常",
+        "stale_items": 0,
+        "budget_status": "正常"
+      },
+      "monthly_evolution": {
+        "agent_id": "monthly_evolution",
+        "subject": "晶圆厂扩产传导至超高洁净零部件",
+        "facts": [
+          "该输出来自内置演示引擎",
+          "事实、推断与未知应分开记录"
+        ],
+        "unknowns": [
+          "真实公告与行情需启用数据源后复核"
+        ],
+        "confidence": 82.9,
+        "summary": "用影子组合识别错过机会和误判，权重修改必须留版本与回放结果。",
+        "rules": [
+          "错过机会提高对应催化关注度",
+          "误判降低权重",
+          "防止单季度过拟合"
+        ],
+        "weight_changes": []
+      },
+      "cfo": {
+        "agent_id": "cfo",
+        "subject": "晶圆厂扩产传导至超高洁净零部件",
+        "facts": [
+          "该输出来自内置演示引擎",
+          "事实、推断与未知应分开记录"
+        ],
+        "unknowns": [
+          "真实公告与行情需启用数据源后复核"
+        ],
+        "confidence": 82.9,
+        "summary": "预算不会驱动强制交易；只衡量研究成本和过度保守的机会成本。",
+        "monthly_budget_cny": 1500,
+        "estimated_run_cost_cny": 0.0,
+        "action": "保持演示路由"
+      }
+    },
+    "risk_plan": {
+      "entry_price": 11.041,
+      "stop_price": 10.201,
+      "target_price": 13.249,
+      "risk_per_share": 0.84,
+      "reward_per_share": 2.208,
+      "risk_reward_ratio": 2.63,
+      "max_position_value": 15000.0,
+      "suggested_quantity": 900,
+      "suggested_position_pct": 9.94,
+      "passed": true,
+      "reasons": []
+    },
+    "safety_reasons": [],
+    "execution": {
+      "paper_trading_only": true,
+      "human_approval_required": true,
+      "live_order_sent": false
+    }
+  }
+}

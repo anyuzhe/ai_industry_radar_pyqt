@@ -1,0 +1,51 @@
+chains:
+  semiconductor_fab_expansion:
+    name: 晶圆厂扩产传导链
+    thesis: 扩产先影响设备订单，再传导到超高洁净管阀、气体子系统、零部件和耗材。
+    nodes:
+      - id: fab_capex
+        name: 晶圆厂资本开支/扩产
+        stage: demand_origin
+        lead_days: 120
+      - id: equipment_orders
+        name: 半导体设备订单与交付
+        stage: equipment
+        lead_days: 90
+      - id: ultra_clean_components
+        name: 超高洁净管阀与流体系统
+        stage: upstream_component
+        lead_days: 60
+      - id: gas_subsystems
+        name: 特气与气体子系统
+        stage: upstream_component
+        lead_days: 45
+      - id: contract_liabilities
+        name: 合同负债/预收款验证
+        stage: financial_confirmation
+        lead_days: 0
+    edges:
+      - [fab_capex, equipment_orders]
+      - [equipment_orders, ultra_clean_components]
+      - [equipment_orders, gas_subsystems]
+      - [ultra_clean_components, contract_liabilities]
+      - [gas_subsystems, contract_liabilities]
+    confirmation_fields:
+      - 招标/开标日期
+      - 订单公告或供应商验证
+      - 产能爬坡进度
+      - 合同负债变化
+      - 存货与应收匹配
+      - 毛利率变化
+
+  battery_chain:
+    name: 电池材料传导链
+    thesis: 下游排产和价格变化向中游材料、资源品与设备订单传导。
+    nodes:
+      - {id: downstream_schedule, name: 下游排产, stage: demand_origin, lead_days: 90}
+      - {id: cathode_orders, name: 正负极/电解液订单, stage: material, lead_days: 60}
+      - {id: metal_price, name: 能源金属价格与库存, stage: raw_material, lead_days: 30}
+      - {id: margin_confirmation, name: 毛利率与利润拐点, stage: financial_confirmation, lead_days: 0}
+    edges:
+      - [downstream_schedule, cathode_orders]
+      - [cathode_orders, metal_price]
+      - [metal_price, margin_confirmation]

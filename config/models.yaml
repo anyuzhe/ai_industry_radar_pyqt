@@ -1,0 +1,201 @@
+# Every route can be edited in the UI. Demo mode always remains available.
+# fast only changes response length, reasoning effort and request timeout; it does
+# not skip agents or alter the audited fallback chain. Change profile when needed.
+speed:
+  profile: fast
+  profiles:
+    fast:
+      max_output_tokens: 1600
+      timeout_seconds: 75
+      reasoning_effort: low
+    balanced:
+      max_output_tokens: 2400
+      timeout_seconds: 120
+      reasoning_effort: medium
+    thorough:
+      max_output_tokens: 3200
+      timeout_seconds: 180
+      reasoning_effort: high
+
+providers:
+  mock:
+    type: mock
+    enabled: true
+    models:
+      deterministic-demo:
+        input_cny_per_million: 0
+        output_cny_per_million: 0
+
+  deepseek:
+    type: openai_compatible
+    enabled: true
+    base_url_env: DEEPSEEK_BASE_URL
+    api_key_env: DEEPSEEK_API_KEY
+    models:
+      deepseek-v4-pro:
+        context_window: 1000000
+        supports_vision: false
+        input_cny_per_million: 0  # 按账号当前账单价格填写
+        output_cny_per_million: 0
+
+  kimi:
+    type: openai_compatible
+    enabled: true
+    base_url_env: MOONSHOT_BASE_URL
+    api_key_env: MOONSHOT_API_KEY
+    models:
+      kimi-k3:
+        context_window: 1000000
+        supports_vision: true
+        input_cny_per_million: 0  # 按账号当前账单价格填写
+        output_cny_per_million: 0
+
+  local_codex:
+    type: codex_cli
+    enabled: true
+    executable_env: CODEX_CLI_PATH
+    models:
+      gpt-5.6-luna:
+        local_cli: true
+        supports_vision: true
+        input_cny_per_million: 0  # 使用本机 Codex/ChatGPT 登录态，不按 API Key 计价
+        output_cny_per_million: 0
+
+  qwen:
+    type: openai_compatible
+    enabled: false
+    base_url_env: QWEN_BASE_URL
+    api_key_env: QWEN_API_KEY
+    models:
+      qwen3.7-max:
+        context_window: 262144
+        supports_vision: true
+        input_cny_per_million: 0  # 按账号当前账单价格填写
+        output_cny_per_million: 0
+
+  google:
+    type: gemini
+    enabled: false
+    base_url_env: GEMINI_BASE_URL
+    api_key_env: GEMINI_API_KEY
+    models:
+      gemini-3.1-pro-preview:
+        supports_vision: true
+        supports_search_grounding: true
+        input_cny_per_million: 0  # 按账号当前账单价格填写
+        output_cny_per_million: 0
+
+  anthropic:
+    type: anthropic
+    enabled: false
+    base_url_env: ANTHROPIC_BASE_URL
+    api_key_env: ANTHROPIC_API_KEY
+    models:
+      claude-opus-4-7:
+        supports_vision: true
+        supports_adaptive_thinking: true
+        input_cny_per_million: 0  # 按账号当前账单价格填写
+        output_cny_per_million: 0
+
+  openai:
+    type: openai_responses
+    enabled: false
+    base_url_env: OPENAI_BASE_URL
+    api_key_env: OPENAI_API_KEY
+    models:
+      gpt-5.5-pro:
+        api: responses
+        reasoning_effort: high
+        supports_vision: true
+        input_cny_per_million: 0  # 按账号当前账单价格填写
+        output_cny_per_million: 0
+
+  ollama:
+    type: ollama
+    enabled: false
+    base_url_env: OLLAMA_BASE_URL
+    models:
+      qwen3:8b:
+        local: true
+        supports_vision: false
+      qwen3-vl:8b:
+        local: true
+        supports_vision: true
+
+# Runtime route policy. Keep provider definitions above enabled so switching back
+# does not require rebuilding credentials.  Change this single value to cloud_api
+# later, or temporarily export AIRADAR_MODEL_ROUTE_PROFILE=cloud_api.
+active_route_profile: local_codex
+
+route_profiles:
+  # Current profile: every real route uses the authenticated local Codex CLI.
+  # No Mock fallback is configured, so a real-model test fails visibly if Codex
+  # is unavailable instead of silently producing synthetic output.
+  local_codex:
+    cheap:
+      provider: local_codex
+      model: gpt-5.6-luna
+    kimi:
+      provider: local_codex
+      model: gpt-5.6-luna
+    audit:
+      provider: local_codex
+      model: gpt-5.6-luna
+    research:
+      provider: local_codex
+      model: gpt-5.6-luna
+    vision:
+      provider: local_codex
+      model: gpt-5.6-luna
+    contrarian:
+      provider: local_codex
+      model: gpt-5.6-luna
+    decision:
+      provider: local_codex
+      model: gpt-5.6-luna
+    local:
+      provider: local_codex
+      model: gpt-5.6-luna
+
+  # Preserved cloud policy for the later switch.  Set active_route_profile to
+  # cloud_api; API credentials remain in the OS keyring, not in this file.
+  cloud_api:
+    cheap:
+      provider: deepseek
+      model: deepseek-v4-pro
+      fallback: kimi
+    kimi:
+      provider: kimi
+      model: kimi-k3
+      fallback: local
+    audit:
+      provider: kimi
+      model: kimi-k3
+      fallback: cheap
+    research:
+      provider: kimi
+      model: kimi-k3
+      fallback: cheap
+    vision:
+      provider: kimi
+      model: kimi-k3
+      fallback: local
+    contrarian:
+      provider: kimi
+      model: kimi-k3
+      fallback: cheap
+    decision:
+      provider: local_codex
+      model: gpt-5.6-luna
+      fallback: kimi
+    local:
+      provider: local_codex
+      model: gpt-5.6-luna
+      fallback: demo
+
+# Base routes are profile-independent and therefore keep DEMO safety isolated
+# from live-model switching.
+routes:
+  demo:
+    provider: mock
+    model: deterministic-demo

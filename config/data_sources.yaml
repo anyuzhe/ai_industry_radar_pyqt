@@ -1,0 +1,69 @@
+sources:
+  mock:
+    enabled: false
+    type: mock
+    quality: 0.70
+  local_import:
+    enabled: true
+    type: local
+    quality: 0.85
+  akshare:
+    enabled: true
+    type: akshare
+    quality: 0.82
+    max_announcements_per_scan: 5
+    max_announcement_lookback_days: 5
+    announcement_keywords:
+      - 人工智能
+      - 大模型
+      - 算力
+      - 芯片
+      - 半导体
+      - 机器人
+      - 数据中心
+      - 光模块
+      - 服务器
+      - 液冷
+      - GPU
+      - 存储
+      - 智能驾驶
+      - 自动驾驶
+      - 云计算
+    note: "公开聚合接口可能变化，生产使用前需校验来源条款与字段。"
+  tushare:
+    enabled: false
+    type: tushare
+    quality: 0.88
+    token_env: TUSHARE_TOKEN
+  finnhub:
+    enabled: false
+    type: finnhub
+    quality: 0.82
+    api_key_env: FINNHUB_API_KEY
+    base_url: "https://finnhub.io/api/v1"
+  newsnow:
+    enabled: false
+    type: newsnow
+    quality: 0.60
+    base_url_env: NEWSNOW_BASE_URL
+    api_key_env: NEWSNOW_API_KEY
+    endpoint: "/api/s"
+    source_ids: []  # 按自部署版本填写，例如 zhihu / weibo 等内部 source id
+    source_ids_env: NEWSNOW_SOURCE_IDS
+  rss:
+    enabled: false
+    type: rss
+    quality: 0.72
+    feeds: []
+    feeds_env: RSS_FEEDS
+  google_cse:
+    enabled: false
+    type: google_cse
+    quality: 0.78
+    api_key_env: GOOGLE_CSE_API_KEY
+    engine_id_env: GOOGLE_CSE_ENGINE_ID
+  serper:
+    enabled: false
+    type: serper
+    quality: 0.78
+    api_key_env: SERPER_API_KEY

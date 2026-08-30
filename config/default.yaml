@@ -1,0 +1,104 @@
+app:
+  name: "AI 产业雷达投研系统"
+  version: "1.0.0"
+  language: "zh-CN"
+  theme: "dark"
+  demo_mode: false
+  show_demo_banner: true
+  database_path: "data/industry_radar_live.db"
+  export_dir: "exports"
+  log_dir: "logs"
+
+safety:
+  paper_trading_only: true
+  broker_execution_enabled: false
+  require_human_approval: true
+  minimum_independent_sources: 2
+  minimum_official_evidence: 1
+  block_decision_without_risk_plan: true
+  block_decision_on_stale_evidence: true
+  evidence_ttl_hours: 72
+  prohibited_actions:
+    - "place_live_order"
+    - "bypass_human_approval"
+    - "fabricate_evidence"
+
+pipeline:
+  scans:
+    pre_market: "08:30"
+    intraday: "12:05"
+    post_market: "16:20"
+  timezone: "Asia/Shanghai"
+  max_deep_research_per_scan: 1
+  parallel_agents: 2
+  auto_schedule_enabled: true
+  scheduler_poll_seconds: 30
+  scan_grace_minutes: 45
+  use_llm_in_demo: false
+  save_structured_outputs: true
+  save_chain_of_thought: false
+  decision_labels: ["买入候选", "观望", "否决"]
+
+clustering:
+  time_window_hours: 72
+  max_existing_clusters: 1000
+
+learning:
+  tracking_windows_days: [1, 2, 5, 10, 20, 60]
+  excess_threshold_pct: 5.0
+  minimum_samples_for_proposal: 4
+  max_weight_step_per_version: 0.04
+  minimum_weight: 0.03
+
+crowding:
+  hot_days_warning: 4
+  platform_concentration_warning: 0.62
+  repeated_phrase_warning: 0.70
+  social_source_weight: 0.55
+  official_source_weight: 1.00
+  crowding_block_threshold: 72
+
+ambush_pool:
+  confirmation_days_min: 7
+  confirmation_days_max: 150
+  low_zone_lookback_days: 120
+  low_zone_percentile_max: 35
+  theme_heat_max: 58
+  gate_pass_required: 3
+  weights:
+    industry_chain: 0.22
+    confirmation_clarity: 0.20
+    price_location: 0.18
+    financial_inflection: 0.16
+    evidence_quality: 0.14
+    crowding_inverse: 0.10
+
+risk:
+  max_single_position_pct: 15
+  max_industry_exposure_pct: 35
+  max_portfolio_positions: 10
+  min_risk_reward_ratio: 2.0
+  default_stop_atr_multiple: 2.0
+  max_daily_loss_pct: 2.0
+  max_drawdown_alert_pct: 8.0
+
+backtest:
+  benchmark_symbol: "000300.SH"
+  entry_rule: "next_open"
+  holding_days_default: 10
+  commission_bps: 3.0
+  stamp_duty_bps_sell: 5.0
+  slippage_bps_each_side: 5.0
+  minimum_commission_cny: 5.0
+  anti_lookahead: true
+
+budget:
+  monthly_cny: 1500
+  alert_at_pct: 75
+  stop_paid_research_at_pct: 100
+  route_fallback_to_cheaper_model: true
+
+notification:
+  feishu_enabled: false
+  include_full_report: false
+  include_evidence_links: true

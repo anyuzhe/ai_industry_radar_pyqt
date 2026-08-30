@@ -1,0 +1,46 @@
+flowchart LR
+  subgraph Data[数据层]
+    D1[AKShare AI 产业披露聚合\nofficial=false]
+    D2[Tencent A 股/沪深 300 行情]
+    D3[本地 CSV/JSON/JSONL]
+    D4[未启用扩展\nRSS/新闻/搜索/其他行情]
+  end
+  subgraph Screen[低成本筛选]
+    S1[标准化 Signal/Evidence]
+    S2[趋势雷达]
+    S3[来源独立性]
+    S4[拥挤度报警]
+    S5[产业链与确认日]
+    S6[三道闸门]
+  end
+  subgraph Agents[24 Agent 流水线]
+    A1[1-7 情报委员会]
+    A2[8-15 分析与深研]
+    A3[16-18 风控与逆向]
+    A4[19 决策]
+    A5[20 终审]
+    A6[21-24 跟踪/进化/预算]
+    L[当前非 DEMO\nlocal_codex/gpt-5.6-luna]
+  end
+  subgraph Safety[安全与执行]
+    X1[官方证据]
+    X2[独立来源]
+    X3[三闸门]
+    X4[风险收益比]
+    X5[人工确认]
+    X6[模拟盘/影子组合]
+  end
+  D1 --> S1
+  D2 --> S1
+  D3 --> S1
+  D4 -. 显式启用后 .-> S1
+  S1 --> S2 --> S3 --> S4 --> S5 --> S6 --> A1
+  L --> A1
+  L --> A2
+  L --> A3
+  L --> A4
+  L --> A5
+  L --> A6
+  A1 -->|准入| A2 --> A3 --> A4 --> A5 --> Safety
+  A1 -->|不准入| X6
+  Safety --> X6 --> A6 --> S2

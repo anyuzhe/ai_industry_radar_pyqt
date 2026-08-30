@@ -1,0 +1,16 @@
+app:
+  demo_mode: false
+  database_path: "data/industry_radar_live_acceptance_final.db"
+  export_dir: "exports/live_acceptance_final"
+  log_dir: "logs/live_acceptance_final"
+
+pipeline:
+  # A manual live acceptance run must not race the background scheduler.
+  auto_schedule_enabled: false
+  max_deep_research_per_scan: 1
+  parallel_agents: 2
+
+safety:
+  paper_trading_only: true
+  broker_execution_enabled: false
+  require_human_approval: true
